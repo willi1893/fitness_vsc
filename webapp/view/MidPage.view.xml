@@ -1,0 +1,66 @@
+<mvc:View
+	controllerName="myfitness.fitnessvsc.controller.MidPage"
+	xmlns:mvc="sap.ui.core.mvc"
+	xmlns="sap.m"
+	xmlns:c="sap.ui.core"
+	displayBlock="true"
+	height="100%"
+	busyIndicatorDelay="0"
+>
+	<Page
+		title="Mitglied {FirstName} {LastName}"
+		id="employeeResumePage"
+		showNavButton="true"
+		navButtonPress="onNavBack"
+		class="sapUiResponsiveContentPadding"
+	>
+		<content>
+			<IconTabBar
+				id="iconTabBar"
+				class="sapUiResponsiveContentPadding"
+				binding=""
+				stretchContentHeight="true"
+				backgroundDesign="Transparent"
+				applyContentPadding="false"
+			>
+				<items>
+					<IconTabFilter
+						id="idCheckInCheckOut2IconTabFilter"
+						text="Check-In/Check-Out"
+						key="checkIn"
+					>
+						<mvc:XMLView id="id1XMLView"
+							viewName="myfitness.fitnessvsc.view.CheckIn"
+							height="100%"
+						/>
+					</IconTabFilter>
+					<IconTabFilter
+						id="idDetails1IconTabFilter"
+						text="Details"
+						key="details"
+					>
+						<mvc:XMLView id="id2XMLView"
+							viewName="myfitness.fitnessvsc.view.MemberDataPage"
+							height="100%"
+						/>
+					</IconTabFilter>
+					<IconTabFilter
+						id="idCheckInZeiten3IconTabFilter"
+						text="Check-In Zeiten"
+						key="checkInTimes"
+					/>
+										<IconTabFilter
+						id="idCheckInZeiten4IconTabFilter"
+						text="Willi"
+						key="checkInTimes"
+					/>
+										<IconTabFilter
+						id="idCheckInZeiten5IconTabFilter"
+						text="Brilli"
+						key="checkInTimes"
+					/>
+				</items>
+			</IconTabBar>
+		</content>
+	</Page>
+</mvc:View>

@@ -1,0 +1,167 @@
+{
+    "_version": "1.60.0",
+    "sap.app": {
+        "id": "myfitness.fitnessvsc",
+        "type": "application",
+        "i18n": "i18n/i18n.properties",
+        "applicationVersion": {
+            "version": "0.0.1"
+        },
+        "title": "{{appTitle}}",
+        "description": "{{appDescription}}",
+        "resources": "resources.json",
+        "sourceTemplate": {
+            "id": "@sap/generator-fiori:basic",
+            "version": "1.16.5",
+            "toolsId": "6aa6b5f6-38ce-46c5-bd21-9877838abed6"
+        },
+        "dataSources": {
+            "ZFS_UI_MEMBER_O2_VAN": {
+                "uri": "/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Annotations(TechnicalName='ZFS_UI_MEMBER_O2_VAN',Version='0001')/$value/",
+                "type": "ODataAnnotation",
+                "settings": {
+                    "localUri": "localService/mainService/ZFS_UI_MEMBER_O2_VAN.xml"
+                }
+            },
+            "mainService": {
+                "uri": "/sap/opu/odata/sap/ZFS_UI_MEMBER_O2/",
+                "type": "OData",
+                "settings": {
+                    "annotations": [
+                        "ZFS_UI_MEMBER_O2_VAN"
+                    ],
+                    "localUri": "localService/mainService/metadata.xml",
+                    "odataVersion": "2.0"
+                }
+            }
+        }
+    },
+    "sap.ui": {
+        "technology": "UI5",
+        "icons": {
+            "icon": "",
+            "favIcon": "",
+            "phone": "",
+            "phone@2": "",
+            "tablet": "",
+            "tablet@2": ""
+        },
+        "deviceTypes": {
+            "desktop": true,
+            "tablet": true,
+            "phone": true
+        }
+    },
+    "sap.ui5": {
+        "flexEnabled": true,
+        "dependencies": {
+            "minUI5Version": "1.120.14",
+            "libs": {
+                "sap.m": {},
+                "sap.ui.core": {}
+            }
+        },
+        "contentDensities": {
+            "compact": true,
+            "cozy": true
+        },
+        "models": {
+            "i18n": {
+                "type": "sap.ui.model.resource.ResourceModel",
+                "settings": {
+                    "bundleName": "myfitness.fitnessvsc.i18n.i18n"
+                }
+            },
+            "": {
+                "dataSource": "mainService",
+                "preload": true,
+                "settings": {}
+            }
+        },
+        "resources": {
+            "css": [
+                {
+                    "uri": "css/style.css"
+                }
+            ]
+        },
+        "routing": {
+            "config": {
+                "routerClass": "sap.m.routing.Router",
+                "controlAggregation": "beginColumnPages",
+                "controlId": "layout",
+                "clearControlAggregation": true,
+                "transition": "slide",
+                "type": "View",
+                "viewType": "XML",
+                "path": "myfitness.fitnessvsc.view",
+                "async": true,
+                "viewPath": "myfitness.fitnessvsc.view",
+                "bypassed": {
+                    "target": [
+                        "beginPage",
+                        "notFound"
+                    ]
+                }
+            },
+            "routes": [
+                {
+                    "name": "beginPage",
+                    "pattern": "",
+                    "target": [
+                        "beginPage"
+                    ]
+                },
+                {
+                    "name": "midPage",
+                    "pattern": "midPage/{memberId}/:tab:",
+                    "target": [
+                        "midPage"
+                    ]
+                },
+                {
+                    "name": "endPage",
+                    "pattern": "endPage/{memberId}",
+                    "target": [
+                        "endPage"
+                    ]
+                }
+            ],
+            "targets": {
+                "beginPage": {
+                    "viewName": "BeginPage",
+                    "viewId": "beginPage",
+                    "transition": "slide",
+                    "viewLevel": 1,
+                    "controlAggregation": "beginColumnPages"
+                },
+                  "midPage": {
+                    "viewName": "MemberObjectPage",
+                    "viewId": "midPage",
+                    "transition": "slide",
+                    "viewLevel": 2,
+                    "controlAggregation": "midColumnPages"
+                },
+                 "endPage": {
+                    "viewName": "EndPage",
+                    "viewId": "endPage",
+                    "transition": "slide",
+                    "viewLevel": 3,
+                    "controlAggregation": "endColumnPages"
+                },
+                "notFound": {
+                    "viewName": "NotFound",
+                    "viewId": "notFound",
+                    "transition": "show",
+                    "viewLevel": 4,
+                    "controlAggregation": "beginColumnPages"
+                }
+            }
+        },
+        "rootView": {
+            "viewName": "myfitness.fitnessvsc.view.App",
+            "type": "XML",
+            "id": "App"
+        }
+    }
+}

@@ -1,0 +1,63 @@
+<mvc:View controllerName="myfitness.fitnessvsc.controller.BeginPage"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:f="sap.f" displayBlock="true" height="100%" busyIndicatorDelay="0">
+    <f:DynamicPage id="idDynamicPage">
+        <f:title>
+            <f:DynamicPageTitle id="idDynamicPageTitle">
+                <f:heading>
+                    <Title id="idFitnessStudioMitgliederTitle" text="Fitness-Studio Mitglieder" level="H2"/>
+                </f:heading>
+                <f:actions>
+                    <Button id="idCreateButton" text="Create" type="Emphasized" press="onCreateButtonPress"/>
+                </f:actions>
+            </f:DynamicPageTitle>
+        </f:title>
+        <f:content>
+
+            <Table id="idZfsIMembersTable" items="{/zfs_i_member}" growing="true" growingThreshold="10" growingScrollToLoad="true" busyIndicatorDelay="0">
+                <columns>
+                    <Column id="idFirstNameColumn">
+                        <Text id="idVornameText" text="Vorname" />
+                    </Column>
+                    <Column id="idLastNameColumn">
+                        <Text id="idNachnameText" text="Nachname" />
+                    </Column>
+                    <Column id="idCheckedInColumn">
+                        <Text id="idCheckedInText" text="Checked In" />
+                    </Column>
+                    <Column id="idStreetColumn" minScreenWidth="Desktop">
+                        <Text id="idStrasseText" text="Strasse" />
+                    </Column>
+                    <Column id="idOrtColumn" minScreenWidth="Desktop">
+                        <Text id="idOrt2Text" text="Ort" />
+                    </Column>
+                </columns>
+                <items>
+                    <ColumnListItem id="idColumnListItem" type="Active" press="onColumnListItemPress">
+                        <cells>
+                            <Text id="idFirstName2Text" text="{FirstName}" />
+                            <Text id="idLastName2Text" text="{LastName}" />
+                            <Button id="idButton" type="{= ${CheckedIn} === true ? 'Accept' : 'Reject' }" icon="sap-icon://status-positive" enabled="{= ${CheckedIn} }"></Button>
+                            <Text id="idStreetText" text="{Street}" />
+                            <Text id="idCityText" text="{City}" />
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+            <!--
+
+		<List id="list" items="{/zfs_i_member}" busyIndicatorDelay="0" growing="true" growingThreshold="10" growingScrollToLoad="true" mode="{= ${device>/system/phone} ? 'None' : 'SingleSelectMaster'}" selectionChange=".onSelect">
+
+					                <ColumnListItem>
+
+                        <Text text="{FirstName}" />
+                        <Text text="{LastName}" />
+                        <Text text="{City}" />
+
+                </ColumnListItem>
+			        </List>    
+-->
+        </f:content>
+    </f:DynamicPage>
+</mvc:View>
