@@ -39,7 +39,7 @@ sap.ui.define([
 		},
 
 		onCreateButtonPress: function () {
-			//this.getRouter().navTo("createMember");
+			this.getRouter().navTo("createMemberData");
 		},
 
 		/*onColumnListItemPress: function (oEvent) {
@@ -49,7 +49,6 @@ sap.ui.define([
 		*/
 
 		onColumnListItemPress: function(oEvent) {
-
 			var sMemberId = oEvent.getSource().getBindingContext().getProperty("MemberId");
 			this.getOwnerComponent().getRouter().navTo("midPage", {
 				memberId: sMemberId

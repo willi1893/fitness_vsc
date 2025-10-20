@@ -75,7 +75,9 @@
             "": {
                 "dataSource": "mainService",
                 "preload": true,
-                "settings": {}
+                "settings": {
+                    "defaultBindingMode": "TwoWay"
+                }
             }
         },
         "resources": {
@@ -125,6 +127,13 @@
                     "target": [
                         "endPage"
                     ]
+                },
+                {
+                    "name": "createMemberData",
+                    "pattern": "createMemberData",
+                    "target": [
+                        "createMemberData"
+                    ]
                 }
             ],
             "targets": {
@@ -142,6 +151,15 @@
                     "viewLevel": 2,
                     "controlAggregation": "midColumnPages"
                 },
+
+                "createMemberData": {
+                    "viewName": "MemberDataCreate",
+                    "viewId": "createMemberData",
+                    "transition": "slide",
+                    "viewLevel": 2,
+                    "controlAggregation": "midColumnPages"
+                },
+
                  "endPage": {
                     "viewName": "EndPage",
                     "viewId": "endPage",

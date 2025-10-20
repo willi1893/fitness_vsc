@@ -1,0 +1,34 @@
+<c:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:c="sap.ui.core"
+>
+    <VBox id="idVBox">
+        <HBox
+            id="id4HBox"
+            justifyContent="Center"
+            class="sapUiLargeMarginTopBottom"
+        >
+            <Label
+                id="idLabel"
+                design="Bold"
+            />
+        </HBox>
+        <Button
+            enabled="true"
+            icon="sap-icon://sys-enter"
+            id="idEincheckenButton"
+            press="onButtonCheckInPress"
+            text="{= ${CheckedIn} === true ? 'Auschecken' : 'Einchecken' }"
+            type="{= ${CheckedIn} === true ? 'Reject' : 'Accept' }"
+            class="sapUiLargeMarginTopBottom"
+        >
+            <layoutData>
+                <FlexItemData
+                    id="id3FlexItemData"
+                    alignSelf="Center"
+                />
+            </layoutData>
+        </Button>
+    </VBox>
+    
+</c:FragmentDefinition>

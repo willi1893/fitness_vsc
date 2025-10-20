@@ -59,12 +59,27 @@
                         press="onSaveButtonPress"
                     />
                     <m:OverflowToolbarButton
+                        icon="sap-icon://delete"
+                        text="Löschen"
+                        type="Emphasized"
+                        tooltip="Löschen"
+                        visible="true"
+                        press="onDeleteButtonPress"
+                    />
+                    <m:OverflowToolbarButton
                         icon="sap-icon://cancel"
                         text="Cancel"
                         type="Emphasized"
                         tooltip="cancel"
                         visible="{editMode>/editable}"
                         press="onCancelButtonPress"
+                    />
+                    <m:OverflowToolbarButton
+                        type="Transparent"
+                        icon="sap-icon://decline"
+                        press="onCloseButtonPress"
+                        tooltip="Close middle column"
+                        visible="true"
                     />
                     <!-- <m:Button
                         text="Toggle Footer"
@@ -137,7 +152,9 @@
                 <subSections>
                     <ObjectPageSubSection title="CheckIn/CheckOut">
                         <blocks>
-                            <m:Text text="CheckIn/Check out" />
+                            <core:Fragment
+                                fragmentName="myfitness.fitnessvsc.view.CheckIn"
+                            />
                         </blocks>
                     </ObjectPageSubSection>
                 </subSections>

@@ -1,0 +1,36 @@
+<mvc:View
+    controllerName="myfitness.fitnessvsc.controller.MemberDataCreate"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    displayBlock="true"
+    height="100%"
+    busyIndicatorDelay="0"
+>
+    <Page
+        id="idMemberDataCreatePage"
+        title="Mitglied anlegen"
+        showNavButton="true"
+        navButtonPress="onCancelMemberDataCreatePress"
+    >
+    <Toolbar id="idMemberDataCreatePageToolbar">
+        <ToolbarSpacer />
+        <Button
+            id="idSaveMemberDataCreateButton"
+            text="Save"
+            type="Emphasized"
+            press="onSaveMemberDataCreatePress"
+        />
+        <Button
+            id="idCancelMemberDataCreateButton"
+            text="Cancel"
+            type="Emphasized"
+            press="onCancelMemberDataCreatePress"
+        />
+    </Toolbar>
+        <core:Fragment
+            type="XML"
+            fragmentName="myfitness.fitnessvsc.view.MemberData"
+        />
+    </Page>
+</mvc:View>

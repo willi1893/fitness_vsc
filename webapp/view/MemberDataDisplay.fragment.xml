@@ -8,7 +8,7 @@
         class="sapUiSmallMargin"
     >
         <f:SimpleForm
-            id="idSimpleForm"
+            id="idSimpleFormO"
             editable="false"
             layout="ResponsiveGridLayout"
             title="Address"

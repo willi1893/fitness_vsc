@@ -9,33 +9,11 @@
         class="sapUiSmallMargin"
         visible="true"
     >
-        <!-- <Bar
-            id="idMemberDataButtonBar"
-            class="sapUiNoContentPadding"
-        >
+        <!-- <Bar id="idMemberDataButtonBar" class="sapUiNoContentPadding">
             <contentRight>
-                <Button
-                    id="idEditButton"
-                    text="Edit"
-                    press="onEditButtonPress"
-                    visible="{= !${editMode>/editable} }"
-                    enabled="{= !${editMode>/editable} }"
-                />
-                <Button
-                    id="idSaveButton"
-                    text="Save"
-                    type="Emphasized"
-                    press="onSaveButtonPress"
-                    visible="{editMode>/editable}"
-                    enabled="{editMode>/editable}"
-                />
-                <Button
-                    id="idCancelButton"
-                    text="Cancel"
-                    press="onCancelButtonPress"
-                    visible="{editMode>/editable}"
-                    enabled="{editMode>/editable}"
-                />
+                <Button id="idEditButton" text="Edit" press="onEditButtonPress" visible="{= !${editMode>/editable} }" enabled="{= !${editMode>/editable} }" />
+                <Button id="idSaveButton" text="Save" type="Emphasized" press="onSaveButtonPress" visible="{editMode>/editable}" enabled="{editMode>/editable}" />
+                <Button id="idCancelButton" text="Cancel" press="onCancelButtonPress" visible="{editMode>/editable}" enabled="{editMode>/editable}" />
             </contentRight>
         </Bar> -->
 
@@ -58,6 +36,15 @@
             singleContainerFullSize="false"
         >
             <f:content>
+                <!-- <Label
+                    id="idMemberIdLabel"
+                    text="ID"
+                />
+                <Input
+                    id="idMemberIdInput"
+                    value="{MemberId}"
+                    enabled="{editMode>/editable}"
+                /> -->
                 <Label
                     id="idVorname2Label"
                     text="Vorname"
