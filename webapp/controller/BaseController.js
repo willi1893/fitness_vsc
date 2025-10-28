@@ -1,7 +1,9 @@
 sap.ui.define([
     "sap/ui/core/mvc/Controller",
-    "sap/ui/core/routing/History"
-], function (Controller, History) {
+    "sap/ui/core/routing/History",
+    "sap/ui/core/format/DateFormat",
+    "myfitness/fitnessvsc/controller/formatter/Formatter"
+], function (Controller, History, DateFormat, Formatter) {
     "use strict";
 
     return Controller.extend("myfitness.fitnessvsc.controller.BaseController", {
@@ -28,6 +30,22 @@ sap.ui.define([
                 var bReplace = true;
                 this.getRouter().navTo("beginPage", {}, {}, bReplace);
             }
+        },
+
+        convertDateOutput: function(oDate) {
+            return Formatter.convertDateOutput(oDate);
+
+            // if (!oDate) return "";
+            // const oDateFormat = DateFormat.getDateInstance({ style: "long" }, sap.ui.getCore().getConfiguration().getLocale());
+            // return oDateFormat.format(new Date(oDate));
+        },
+
+        convertTimeOutput: function(oTime) {
+            return Formatter.convertTimeOutput(oTime);
+
+            // if (!oDate) return "";
+            // const oDateFormat = DateFormat.getDateInstance({ style: "long" }, sap.ui.getCore().getConfiguration().getLocale());
+            // return oDateFormat.format(new Date(oDate));
         }
     });
 });

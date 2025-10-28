@@ -1,0 +1,63 @@
+<c:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:c="sap.ui.core"
+>
+    <VBox
+        id="idCheckInTimesVBox"
+        class="sapUiSmallMargin"
+    >
+        <Table
+            id="idCheckInTimesTable"
+            inset="false"
+            items="{to_Checkin}"
+        >
+            <!-- <headerToolbar>
+                <Toolbar>
+                    <Title text="" />
+                </Toolbar>
+            </headerToolbar> -->
+            <columns>
+                <Column>
+                    <Text text="CheckIn-Datum" />
+                </Column>
+                <Column>
+                    <Text text="Uhrzeit" />
+                </Column>
+                <Column>
+                    <Text text="CheckOut-Datum" />
+                </Column>
+                <Column>
+                    <Text text="CheckOut-Uhrzeit" />
+                </Column>
+            </columns>
+            <items>
+                <ColumnListItem>
+                    <cells>
+                        <Text text="{
+                            path: 'DateIn',
+                            formatter: '.convertDateOutput'
+                        }" />
+                        <Text text="{
+                            path: 'TimeIn',
+                            type: 'sap.ui.model.odata.type.Time',
+                            formatOptions: {
+                                pattern: 'HH:mm:ss'
+                            }
+                        }" />
+                        <Text text="{
+                            path: 'DateOut',
+                            formatter: '.convertDateOutput'
+                        }" />
+                        <Text text="{
+                            path: 'TimeOut',
+                            type: 'sap.ui.model.odata.type.Time',
+                            formatOptions: {
+                                pattern: 'HH:mm:ss'
+                            }
+                        }" />
+                    </cells>
+                </ColumnListItem>
+            </items>
+        </Table>
+    </VBox>
+</c:FragmentDefinition>

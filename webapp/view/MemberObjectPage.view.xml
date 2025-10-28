@@ -63,7 +63,6 @@
                         text="Löschen"
                         type="Emphasized"
                         tooltip="Löschen"
-                        visible="true"
                         press="onDeleteButtonPress"
                     />
                     <m:OverflowToolbarButton
@@ -139,7 +138,7 @@
                     >
                         <blocks>
                             <core:Fragment
-                                fragmentName="myfitness.fitnessvsc.view.MemberData"
+                                fragmentName="myfitness.fitnessvsc.view.fragments.MemberData"
                             />
                         </blocks>
                     </ObjectPageSubSection>
@@ -153,7 +152,7 @@
                     <ObjectPageSubSection title="CheckIn/CheckOut">
                         <blocks>
                             <core:Fragment
-                                fragmentName="myfitness.fitnessvsc.view.CheckIn"
+                                fragmentName="myfitness.fitnessvsc.view.fragments.CheckIn"
                             />
                         </blocks>
                     </ObjectPageSubSection>
@@ -167,7 +166,9 @@
                 <subSections>
                     <ObjectPageSubSection title="CheckIn Zeiten">
                         <blocks>
-                            <m:Text text="CheckIn Zeiten" />
+                            <core:Fragment
+                                fragmentName="myfitness.fitnessvsc.view.fragments.CheckInTimes"
+                            />
                         </blocks>
                     </ObjectPageSubSection>
                 </subSections>

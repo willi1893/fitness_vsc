@@ -30,7 +30,7 @@
     </Toolbar>
         <core:Fragment
             type="XML"
-            fragmentName="myfitness.fitnessvsc.view.MemberData"
+            fragmentName="myfitness.fitnessvsc.view.fragments.MemberData"
         />
     </Page>
 </mvc:View>
